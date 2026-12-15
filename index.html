@@ -659,6 +659,18 @@ body.intro-started #introLoader{opacity:0;transition:opacity .45s ease}
 footer .wrap{position:relative;z-index:1}
 @media(max-width:760px){.cosmos{opacity:.75}}
 </style>
+<style>
+/* ============ DESKTOP FULL-SCREEN HERO — headline stays readable over the big laptop ============ */
+/* desktop only (mobile hero copy untouched): the enlarged, centred laptop now
+   fills the hero, so the bottom-left copy gets a soft localised white wash
+   behind it plus a faint white halo on the type — the laptop itself stays
+   fully clear everywhere else, nothing is shrunk or moved. */
+@media(min-width:761px){
+ .hero-shade{background:linear-gradient(0deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.55) 30%,rgba(255,255,255,.10) 52%,rgba(255,255,255,0) 64%),radial-gradient(ellipse 58% 54% at 20% 90%,rgba(255,255,255,.88) 0%,rgba(255,255,255,.48) 52%,rgba(255,255,255,0) 78%),linear-gradient(90deg,rgba(255,255,255,.42) 0%,transparent 52%)}
+ .hero-in h1{text-shadow:0 0 20px rgba(255,255,255,.85),0 0 44px rgba(255,255,255,.6)}
+ .hero-in p{text-shadow:0 0 14px rgba(255,255,255,.9),0 0 30px rgba(255,255,255,.65)}
+}
+</style>
 </head>
 <body class="intro-lock">
 <header class="nav"><div class="nav-in">
@@ -1726,6 +1738,9 @@ renderShop();renderCart();renderProfile();
      is framed in the clear band above the headline; on desktop the camera sits
      higher so the deck reads at a steeper, more legible angle */
   var lookY=0.7, lookX=0;
+  /* desktop: camLock=1 freezes the idle sway / pointer parallax so the finished
+     laptop sits perfectly straight, level and centred — front-facing, no yaw */
+  var camLock=0;
   var tickH=0;
   function frame(){
    requestAnimationFrame(frame);
@@ -1798,8 +1813,8 @@ renderShop();renderCart();renderProfile();
    var zt=easeOut(clamp01(t/2.3));
    var push=1.26-0.26*zt;
    camera.position.set(
-    (Math.sin(now*0.21)*0.1+mx*0.35)*push,
-    baseCam.y+(1-zt)*0.9+Math.sin(now*0.16)*0.07-my*0.25,
+    (Math.sin(now*0.21)*0.1+mx*0.35)*(1-camLock)*push,
+    baseCam.y+(1-zt)*0.9+(Math.sin(now*0.16)*0.07-my*0.25)*(1-camLock),
     baseCam.z*Math.cos(Math.sin(now*0.13)*0.03)*push);
    camera.lookAt(lookX,lookY,0);
    renderer.render(scene,camera);
@@ -1815,7 +1830,7 @@ renderShop();renderCart();renderProfile();
    var w=canvas.clientWidth||window.innerWidth,h=canvas.clientHeight||window.innerHeight;
    renderer.setSize(w,h,false);
    camera.aspect=w/h;
-   if(camera.aspect<0.85){camera.fov=54;baseCam.set(0,3.4,12.6);lookY=-1.69;lookX=0;rig.scale.set(1.44,1.44,1.44);rig.position.set(0,0,0)}else if(camera.aspect<1.25){camera.fov=46;baseCam.set(0,3.1,10.4);lookY=0.30;lookX=-0.85;rig.scale.set(1.06,1.06,1.06);rig.position.set(0,0,0)}else{camera.fov=40;baseCam.set(0,3.25,8.65);lookY=0.58;lookX=-2.30;rig.scale.set(1.50,1.50,1.50);rig.position.set(0.1,-0.24,0)}
+   if(camera.aspect<0.85){camLock=0;camera.fov=54;baseCam.set(0,3.4,12.6);lookY=-1.69;lookX=0;rig.scale.set(1.44,1.44,1.44);rig.position.set(0,0,0)}else if(camera.aspect<1.25){camLock=0;camera.fov=46;baseCam.set(0,3.1,10.4);lookY=0.30;lookX=-0.85;rig.scale.set(1.06,1.06,1.06);rig.position.set(0,0,0)}else if(camera.aspect<1.5){camLock=1;camera.fov=40;baseCam.set(0,3.3,11.4);lookY=2.05;lookX=0;rig.scale.set(1.90,1.90,1.90);rig.position.set(0,-0.24,0)}else{camLock=1;camera.fov=40;baseCam.set(0,3.3,10.0);lookY=2.10;lookX=0;rig.scale.set(2.05,2.05,2.05);rig.position.set(0,-0.24,0)}
    camera.updateProjectionMatrix();
   }
   window.addEventListener("resize",resize); resize();
