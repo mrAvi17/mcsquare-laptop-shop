@@ -625,12 +625,13 @@ body.intro-started #introLoader{opacity:0;transition:opacity .45s ease}
 /* ============ PHONE HERO FIT — laptop shifted down, headline dropped clear ============ */
 /* phone only: the hero copy block sits lower (less bottom padding above the app
    bar), so the headline starts further down the screen; combined with the phone
-   camera framing in the hero script (lookY raised, laptop scale unchanged),
-   the whole open laptop now sits in the clear band between the floating header
-   pill and the headline — top of the lid fully below the header, base finishing
-   above the headline. Desktop/tablet padding is untouched. */
+   camera framing in the hero script (lookY raised to -1.47 and the rig dropped
+   0.22 world units, laptop scale unchanged at 1.44), the whole open laptop now
+   sits a little lower in the clear band between the floating header pill and
+   the headline — top of the lid fully below the header/search pill, base
+   finishing above the headline. Desktop/tablet framing is untouched. */
 @media(max-width:760px){
- .hero-in{padding-bottom:84px}
+ .hero-in{padding-bottom:72px}
 }
 </style>
 <style>
@@ -1382,7 +1383,7 @@ renderShop();renderCart();renderProfile();
   renderer.shadowMap.enabled=true;
   renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   var scene=new THREE.Scene();
-  scene.fog=new THREE.Fog(0xdceefb,13,30);
+  scene.fog=new THREE.Fog(0xdceefb,9,22);
   var camera=new THREE.PerspectiveCamera(40,1,0.1,100);
   /* environment reflections from a small painted studio HDRI */
   function cnv(w,h,fn){var c=document.createElement("canvas");c.width=w;c.height=h;fn(c.getContext("2d"),w,h);var t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t}
@@ -1392,7 +1393,7 @@ renderShop();renderCart();renderProfile();
   /* lights */
   scene.add(new THREE.HemisphereLight(0xd8cbb0,0x0a0908,0.15));
   var key=new THREE.DirectionalLight(0xffffff,1.4); key.position.set(4.5,7.5,3.5); key.castShadow=true;
-  key.shadow.mapSize.set(isPhone?512:1024,isPhone?512:1024); key.shadow.camera.left=-9.5;key.shadow.camera.right=9.5;key.shadow.camera.top=9.5;key.shadow.camera.bottom=-9.5;key.shadow.camera.far=26;key.shadow.bias=-0.0004;key.shadow.radius=4;
+  key.shadow.mapSize.set(isPhone?512:1024,isPhone?512:1024); key.shadow.camera.left=-5.5;key.shadow.camera.right=5.5;key.shadow.camera.top=5.5;key.shadow.camera.bottom=-5.5;key.shadow.camera.far=22;key.shadow.bias=-0.0004;key.shadow.radius=4;
   scene.add(key);
   var rim=new THREE.DirectionalLight(0xb9c4d6,0.95); rim.position.set(-6,3.5,-4.5); scene.add(rim);
   var rim2=new THREE.DirectionalLight(0x0096d6,0.28); rim2.position.set(5,2,-5); scene.add(rim2);
@@ -1406,11 +1407,11 @@ renderShop();renderCart();renderProfile();
   /* floor + fading grid */
   var floorTexC=document.createElement("canvas"); floorTexC.width=floorTexC.height=512; (function(g){var gr=g.createRadialGradient(256,256,10,256,256,256);gr.addColorStop(0,"rgba(170,215,245,1)");gr.addColorStop(.3,"rgba(198,228,250,.96)");gr.addColorStop(.55,"rgba(214,238,252,.88)");gr.addColorStop(.78,"rgba(232,245,253,.6)");gr.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=gr;g.fillRect(0,0,512,512)})(floorTexC.getContext("2d"));
   var floorTex=new THREE.CanvasTexture(floorTexC); floorTex.encoding=THREE.sRGBEncoding;
-  var floor=new THREE.Mesh(new THREE.CircleGeometry(10,32),new THREE.MeshBasicMaterial({map:floorTex,transparent:true,depthWrite:false,fog:false}));
+  var floor=new THREE.Mesh(new THREE.CircleGeometry(5.4,32),new THREE.MeshBasicMaterial({map:floorTex,transparent:true,depthWrite:false,fog:false}));
   floor.rotation.x=-Math.PI/2; scene.add(floor);
-  var shadowCatcher=new THREE.Mesh(new THREE.CircleGeometry(10,32),new THREE.ShadowMaterial({opacity:0.20}));
+  var shadowCatcher=new THREE.Mesh(new THREE.CircleGeometry(5.4,32),new THREE.ShadowMaterial({opacity:0.20}));
   shadowCatcher.rotation.x=-Math.PI/2; shadowCatcher.position.y=0.004; shadowCatcher.receiveShadow=true; scene.add(shadowCatcher);
-  var glowDisc=new THREE.Mesh(new THREE.CircleGeometry(5,28),new THREE.MeshBasicMaterial({color:0x0096d6,transparent:true,opacity:0.10,depthWrite:false}));
+  var glowDisc=new THREE.Mesh(new THREE.CircleGeometry(2.6,28),new THREE.MeshBasicMaterial({color:0x0096d6,transparent:true,opacity:0.10,depthWrite:false}));
   glowDisc.rotation.x=-Math.PI/2; glowDisc.position.y=0.012; scene.add(glowDisc);
   /* depth dust particles */
   var pGeo=new THREE.BufferGeometry(); var pCount=56; var pPos=new Float32Array(pCount*3);
@@ -1821,10 +1822,7 @@ renderShop();renderCart();renderProfile();
   var baseCam=new THREE.Vector3(0,2.4,8.6);
   /* framing target per breakpoint (set in resize): on phone the completed laptop
      is framed in the clear band above the headline; on desktop the camera sits
-     low and close with a narrow lens — a straight-on, near-product-render
-     framing where the laptop fills the hero edge to edge (lid top just below
-     the header pill, hinge + keyboard at the bottom edge, base running off
-     both sides) while staying perfectly level and front-facing (camLock) */
+     higher so the deck reads at a steeper, more legible angle */
   var lookY=0.7, lookX=0;
   /* desktop: camLock=1 freezes the idle sway / pointer parallax so the finished
      laptop sits perfectly straight, level and centred — front-facing, no yaw */
@@ -1918,7 +1916,7 @@ renderShop();renderCart();renderProfile();
    var w=canvas.clientWidth||window.innerWidth,h=canvas.clientHeight||window.innerHeight;
    renderer.setSize(w,h,false);
    camera.aspect=w/h;
-   if(camera.aspect<0.85){camLock=0;camera.fov=54;baseCam.set(0,3.4,12.6);lookY=-1.69;lookX=0;rig.scale.set(1.44,1.44,1.44);rig.position.set(0,0,0)}else if(camera.aspect<1.25){camLock=0;camera.fov=46;baseCam.set(0,3.1,10.4);lookY=0.30;lookX=-0.85;rig.scale.set(1.06,1.06,1.06);rig.position.set(0,0,0)}else if(camera.aspect<1.5){camLock=1;camera.fov=32;baseCam.set(0,1.8,10.5);lookY=3.22;lookX=0;rig.scale.set(2.80,2.80,2.80);rig.position.set(0,-0.24,0)}else if(camera.aspect<1.65){camLock=1;camera.fov=32;baseCam.set(0,1.8,9.0);lookY=3.37;lookX=0;rig.scale.set(2.80,2.80,2.80);rig.position.set(0,-0.24,0)}else{camLock=1;camera.fov=32;baseCam.set(0,1.8,8.4);lookY=3.41;lookX=0;rig.scale.set(2.80,2.80,2.80);rig.position.set(0,-0.24,0)}
+   if(camera.aspect<0.85){camLock=0;camera.fov=54;baseCam.set(0,3.4,12.6);lookY=-1.47;lookX=0;rig.scale.set(1.44,1.44,1.44);rig.position.set(0,-0.22,0)}else if(camera.aspect<1.25){camLock=0;camera.fov=46;baseCam.set(0,3.1,10.4);lookY=0.30;lookX=-0.85;rig.scale.set(1.06,1.06,1.06);rig.position.set(0,0,0)}else if(camera.aspect<1.5){camLock=1;camera.fov=40;baseCam.set(0,3.3,11.4);lookY=2.05;lookX=0;rig.scale.set(1.90,1.90,1.90);rig.position.set(0,-0.24,0)}else{camLock=1;camera.fov=40;baseCam.set(0,3.3,10.0);lookY=2.10;lookX=0;rig.scale.set(2.05,2.05,2.05);rig.position.set(0,-0.24,0)}
    camera.updateProjectionMatrix();
   }
   window.addEventListener("resize",resize); resize();
