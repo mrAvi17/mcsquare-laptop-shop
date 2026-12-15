@@ -1739,7 +1739,7 @@ renderShop();renderCart();renderProfile();
    var w=canvas.clientWidth||window.innerWidth,h=canvas.clientHeight||window.innerHeight;
    renderer.setSize(w,h,false);
    camera.aspect=w/h;
-   if(camera.aspect<0.85){camera.fov=54;baseCam.set(0,3.5,14.6);lookY=-2.35;lookX=0}else if(camera.aspect<1.25){camera.fov=46;baseCam.set(0,3.2,9.8);lookY=0.72;lookX=-0.2}else{camera.fov=40;baseCam.set(0,3.4,8.6);lookY=0.78;lookX=-0.45}
+   if(camera.aspect<0.85){camera.fov=54;baseCam.set(0,3.5,13.9);lookY=-2.35;lookX=0;rig.scale.set(1.31,1.31,1.31)}else if(camera.aspect<1.25){camera.fov=46;baseCam.set(0,3.1,11.2);lookY=0.28;lookX=-0.72;rig.scale.set(0.96,0.96,0.96)}else{camera.fov=40;baseCam.set(0,3.3,10.4);lookY=0.30;lookX=-1.08;rig.scale.set(0.96,0.96,0.96)}
    camera.updateProjectionMatrix();
   }
   window.addEventListener("resize",resize); resize();
