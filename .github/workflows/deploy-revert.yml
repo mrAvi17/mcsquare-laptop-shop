@@ -1,0 +1,25 @@
+name: Deploy revert
+on:
+  push:
+    branches: [deploy-revert-mobile-lower]
+    paths: ['.github/workflows/deploy-revert.yml']
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: deploy-revert-mobile-lower
+      - name: Size-verify and rename to index.html
+        run: |
+          size=$(stat -c%s mcsquare-laptop-shop.html)
+          echo "size=$size"
+          test "$size" = "7302525"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git mv -f mcsquare-laptop-shop.html index.html
+          test "$(stat -c%s index.html)" = "7302525"
+          git commit -m "Revert hero size, mobile laptop lower"
+          git push origin HEAD:deploy-revert-mobile-lower
