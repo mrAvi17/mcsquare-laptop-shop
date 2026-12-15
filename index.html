@@ -642,17 +642,26 @@ body.intro-started #introLoader{opacity:0;transition:opacity .45s ease}
    zero scroll cost. Planet/orbit position alternates per section via --px/--py. */
 .cosmos{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;
  background-image:
-  radial-gradient(circle at var(--px,86%) var(--py,14%),rgba(124,196,236,.50) 0 15px,rgba(0,150,214,.16) 16px 21px,rgba(0,150,214,0) 22px),
-  radial-gradient(circle at var(--px,86%) var(--py,14%),transparent 0 33px,rgba(0,119,182,.13) 34px,transparent 35.5px),
-  radial-gradient(circle at var(--px,86%) var(--py,14%),transparent 0 51px,rgba(0,119,182,.09) 52px,transparent 53.5px),
-  radial-gradient(circle at var(--mx,10%) var(--my,80%),rgba(0,119,182,.18) 0 6px,rgba(0,119,182,0) 7.5px),
-  radial-gradient(560px 320px at var(--nx,14%) 16%,rgba(0,150,214,.075),transparent 70%),
-  radial-gradient(500px 320px at var(--nx2,84%) 84%,rgba(124,196,236,.10),transparent 70%),
-  radial-gradient(rgba(0,119,182,.20) 1.1px,transparent 1.25px),
-  radial-gradient(rgba(0,150,214,.13) 1.6px,transparent 1.75px);
- background-size:auto,auto,auto,auto,auto,auto,110px 110px,170px 170px;
- background-position:0 0,0 0,0 0,0 0,0 0,0 0,0 0,46px 62px;
- background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,repeat,repeat}
+  radial-gradient(circle at var(--px,86%) var(--py,14%),rgba(255,255,255,.92) 0 5px,rgba(191,230,252,.95) 6px 19px,rgba(124,196,236,.96) 20px 33px,rgba(0,150,214,.62) 34px 43px,rgba(0,150,214,.20) 44px 55px,rgba(0,150,214,0) 56px),
+  radial-gradient(circle at calc(var(--px,86%) + 15px) calc(var(--py,14%) + 13px),rgba(0,90,140,.30) 0 24px,rgba(0,90,140,0) 42px),
+  radial-gradient(ellipse 176px 52px at var(--px,86%) var(--py,14%),transparent 0 152px,rgba(0,119,182,.52) 153px 156px,transparent 157px),
+  radial-gradient(ellipse 244px 72px at var(--px,86%) var(--py,14%),transparent 0 216px,rgba(0,119,182,.30) 217px 219px,transparent 220px),
+  radial-gradient(circle at var(--px,86%) var(--py,14%),transparent 0 64px,rgba(0,119,182,.44) 65px 66.5px,transparent 68px),
+  radial-gradient(circle at var(--px,86%) var(--py,14%),transparent 0 92px,rgba(0,119,182,.28) 93px 94px,transparent 95.5px),
+  radial-gradient(circle at var(--mx,10%) var(--my,80%),rgba(191,230,252,.95) 0 8px,rgba(0,150,214,.38) 9px 13px,rgba(0,150,214,0) 14px),
+  radial-gradient(640px 380px at var(--nx,14%) 12%,rgba(0,150,214,.22),transparent 70%),
+  radial-gradient(580px 380px at var(--nx2,84%) 88%,rgba(124,196,236,.30),transparent 70%),
+  radial-gradient(460px 300px at 52% 58%,rgba(0,119,182,.12),transparent 70%),
+  radial-gradient(circle at 16% 64%,rgba(255,255,255,.95) 0 1.6px,rgba(0,150,214,.55) 2.4px,transparent 5.5px),
+  radial-gradient(circle at 64% 22%,rgba(255,255,255,.92) 0 1.4px,rgba(0,150,214,.5) 2.2px,transparent 5px),
+  radial-gradient(circle at 38% 88%,rgba(255,255,255,.92) 0 1.5px,rgba(0,119,182,.48) 2.3px,transparent 5px),
+  radial-gradient(circle at 78% 58%,rgba(255,255,255,.88) 0 1.3px,rgba(0,150,214,.45) 2px,transparent 4.5px),
+  radial-gradient(rgba(0,119,182,.50) 1.4px,transparent 1.6px),
+  radial-gradient(rgba(0,150,214,.40) 2px,transparent 2.25px),
+  radial-gradient(rgba(0,119,182,.32) 1px,transparent 1.2px);
+ background-size:auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,96px 96px,150px 150px,60px 60px;
+ background-position:0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,48px 60px,22px 34px;
+ background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,repeat,repeat,repeat}
 .cx-b{--px:8%;--py:12%;--mx:90%;--my:76%;--nx:82%;--nx2:16%}
 .cx-c{--px:90%;--py:78%;--mx:6%;--my:14%;--nx:10%;--nx2:88%}
 .cx-d{--px:6%;--py:72%;--mx:92%;--my:18%;--nx:86%;--nx2:12%}
@@ -669,6 +678,82 @@ footer .wrap{position:relative;z-index:1}
  .hero-shade{background:linear-gradient(0deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.55) 30%,rgba(255,255,255,.10) 52%,rgba(255,255,255,0) 64%),radial-gradient(ellipse 58% 54% at 20% 90%,rgba(255,255,255,.88) 0%,rgba(255,255,255,.48) 52%,rgba(255,255,255,0) 78%),linear-gradient(90deg,rgba(255,255,255,.42) 0%,transparent 52%)}
  .hero-in h1{text-shadow:0 0 20px rgba(255,255,255,.85),0 0 44px rgba(255,255,255,.6)}
  .hero-in p{text-shadow:0 0 14px rgba(255,255,255,.9),0 0 30px rgba(255,255,255,.65)}
+}
+</style>
+<style>
+/* ============ COSMIC — FULL STRENGTH (desktop): big planet, orbit rings, dense stars, nebula ============ */
+/* The first build's cosmic layer read as faint dots and the hero read blank.
+   This pass makes the cosmos unmissable at first glance: a large shaded planet
+   with elliptical + circular orbit rings in the hero, dense multi-size star
+   fields and bright halo sparkles, and stronger nebula washes — all static
+   background layers (no animation, no extra requests, zero scroll cost),
+   always behind the canvas/cards/text so readability is untouched. */
+@media(min-width:761px){
+ .hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:
+   radial-gradient(circle at 88% 15%,rgba(255,255,255,.92) 0 7px,rgba(191,230,252,.96) 8px 29px,rgba(124,196,236,.96) 30px 49px,rgba(0,150,214,.55) 50px 63px,rgba(0,150,214,.16) 64px 79px,rgba(0,150,214,0) 80px),
+   radial-gradient(circle at calc(88% + 20px) calc(15% + 18px),rgba(0,90,140,.28) 0 36px,rgba(0,90,140,0) 62px),
+   radial-gradient(ellipse 250px 74px at 88% 15%,transparent 0 216px,rgba(0,119,182,.55) 217px 220px,transparent 221px),
+   radial-gradient(ellipse 330px 96px at 88% 15%,transparent 0 292px,rgba(0,119,182,.30) 293px 295px,transparent 296px),
+   radial-gradient(circle at 88% 15%,transparent 0 94px,rgba(0,119,182,.45) 95px 97px,transparent 98px),
+   radial-gradient(circle at 88% 15%,transparent 0 128px,rgba(0,119,182,.28) 129px 130.5px,transparent 132px),
+   radial-gradient(circle at 6% 78%,rgba(191,230,252,.9) 0 10px,rgba(0,150,214,.35) 11px 17px,rgba(0,150,214,0) 18px),
+   radial-gradient(700px 420px at 10% 8%,rgba(0,150,214,.20),transparent 70%),
+   radial-gradient(640px 420px at 92% 88%,rgba(124,196,236,.26),transparent 70%),
+   radial-gradient(circle at 22% 30%,rgba(255,255,255,.95) 0 1.8px,rgba(0,150,214,.55) 2.6px,transparent 6px),
+   radial-gradient(circle at 58% 12%,rgba(255,255,255,.92) 0 1.5px,rgba(0,150,214,.5) 2.3px,transparent 5.5px),
+   radial-gradient(circle at 40% 66%,rgba(255,255,255,.9) 0 1.6px,rgba(0,119,182,.48) 2.4px,transparent 5.5px),
+   radial-gradient(circle at 72% 44%,rgba(255,255,255,.88) 0 1.4px,rgba(0,150,214,.45) 2.1px,transparent 5px),
+   radial-gradient(rgba(0,119,182,.48) 1.4px,transparent 1.6px),
+   radial-gradient(rgba(0,150,214,.38) 2px,transparent 2.25px),
+   radial-gradient(rgba(0,119,182,.30) 1px,transparent 1.2px);
+  background-size:auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,92px 92px,148px 148px,58px 58px;
+  background-position:0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,44px 56px,20px 30px;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,repeat,repeat,repeat}
+ /* existing hero artifacts, pushed to clearly-visible strength */
+ .ha-dots{background-image:radial-gradient(rgba(0,150,214,.38) 1.3px,transparent 1.31px),radial-gradient(rgba(0,119,182,.26) 1.1px,transparent 1.11px);opacity:1}
+ .ha-orb-1{background:radial-gradient(circle at 38% 38%,rgba(0,150,214,.32),rgba(0,150,214,.10) 46%,transparent 70%)}
+ .ha-orb-2{background:radial-gradient(circle at 50% 50%,rgba(124,196,236,.34),transparent 68%)}
+ .ha-circuits{opacity:.72}
+ .ha-rings-tr span:nth-child(1){border-color:rgba(0,150,214,.45)}
+ .ha-rings-tr span:nth-child(2){border-color:rgba(0,150,214,.32)}
+ .ha-rings-tr span:nth-child(3){border-color:rgba(0,150,214,.22)}
+ .ha-rings-bl span:nth-child(1){border-color:rgba(0,150,214,.4)}
+ .ha-rings-bl span:nth-child(2){border-color:rgba(0,150,214,.26)}
+ .hero-floor-glow{width:min(1500px,170vw)}
+ /* the same cosmic stack painted as each pale section's OWN background (the
+    .cosmos child divs carry it too and overpaint identically when scrolled
+    into view) — planet position alternates per section via the vars, exactly
+    mirroring the cx-a/b/c/d variants on the divs */
+ #config,#shop,#tools,#repair,#store,#inside{
+  background-image:
+   radial-gradient(circle at var(--px,86%) var(--py,14%),rgba(255,255,255,.92) 0 5px,rgba(191,230,252,.95) 6px 19px,rgba(124,196,236,.96) 20px 33px,rgba(0,150,214,.62) 34px 43px,rgba(0,150,214,.20) 44px 55px,rgba(0,150,214,0) 56px),
+   radial-gradient(circle at calc(var(--px,86%) + 15px) calc(var(--py,14%) + 13px),rgba(0,90,140,.30) 0 24px,rgba(0,90,140,0) 42px),
+   radial-gradient(ellipse 176px 52px at var(--px,86%) var(--py,14%),transparent 0 152px,rgba(0,119,182,.52) 153px 156px,transparent 157px),
+   radial-gradient(ellipse 244px 72px at var(--px,86%) var(--py,14%),transparent 0 216px,rgba(0,119,182,.30) 217px 219px,transparent 220px),
+   radial-gradient(circle at var(--px,86%) var(--py,14%),transparent 0 64px,rgba(0,119,182,.44) 65px 66.5px,transparent 68px),
+   radial-gradient(circle at var(--px,86%) var(--py,14%),transparent 0 92px,rgba(0,119,182,.28) 93px 94px,transparent 95.5px),
+   radial-gradient(circle at var(--mx,10%) var(--my,80%),rgba(191,230,252,.95) 0 8px,rgba(0,150,214,.38) 9px 13px,rgba(0,150,214,0) 14px),
+   radial-gradient(640px 380px at var(--nx,14%) 12%,rgba(0,150,214,.22),transparent 70%),
+   radial-gradient(580px 380px at var(--nx2,84%) 88%,rgba(124,196,236,.30),transparent 70%),
+   radial-gradient(460px 300px at 52% 58%,rgba(0,119,182,.12),transparent 70%),
+   radial-gradient(circle at 16% 64%,rgba(255,255,255,.95) 0 1.6px,rgba(0,150,214,.55) 2.4px,transparent 5.5px),
+   radial-gradient(circle at 64% 22%,rgba(255,255,255,.92) 0 1.4px,rgba(0,150,214,.5) 2.2px,transparent 5px),
+   radial-gradient(circle at 38% 88%,rgba(255,255,255,.92) 0 1.5px,rgba(0,119,182,.48) 2.3px,transparent 5px),
+   radial-gradient(circle at 78% 58%,rgba(255,255,255,.88) 0 1.3px,rgba(0,150,214,.45) 2px,transparent 4.5px),
+   radial-gradient(rgba(0,119,182,.50) 1.4px,transparent 1.6px),
+   radial-gradient(rgba(0,150,214,.40) 2px,transparent 2.25px),
+   radial-gradient(rgba(0,119,182,.32) 1px,transparent 1.2px)!important;
+  background-size:auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,96px 96px,150px 150px,60px 60px;
+  background-position:0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,48px 60px,22px 34px;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,repeat,repeat,repeat}
+ #config{background-color:#eef7fc}
+ #shop,#repair,#inside{background-color:#ffffff}
+ #tools{background-color:#e9f4fb}
+ #store{background-color:#e8f4fb}
+ #shop,#store{--px:8%;--py:12%;--mx:90%;--my:76%;--nx:82%;--nx2:16%}
+ #tools,#inside{--px:90%;--py:78%;--mx:6%;--my:14%;--nx:10%;--nx2:88%}
+ #repair{--px:6%;--py:72%;--mx:92%;--my:18%;--nx:86%;--nx2:12%}
 }
 </style>
 </head>
@@ -1297,7 +1382,7 @@ renderShop();renderCart();renderProfile();
   renderer.shadowMap.enabled=true;
   renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   var scene=new THREE.Scene();
-  scene.fog=new THREE.Fog(0xdceefb,9,22);
+  scene.fog=new THREE.Fog(0xdceefb,13,30);
   var camera=new THREE.PerspectiveCamera(40,1,0.1,100);
   /* environment reflections from a small painted studio HDRI */
   function cnv(w,h,fn){var c=document.createElement("canvas");c.width=w;c.height=h;fn(c.getContext("2d"),w,h);var t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t}
@@ -1307,7 +1392,7 @@ renderShop();renderCart();renderProfile();
   /* lights */
   scene.add(new THREE.HemisphereLight(0xd8cbb0,0x0a0908,0.15));
   var key=new THREE.DirectionalLight(0xffffff,1.4); key.position.set(4.5,7.5,3.5); key.castShadow=true;
-  key.shadow.mapSize.set(isPhone?512:1024,isPhone?512:1024); key.shadow.camera.left=-5.5;key.shadow.camera.right=5.5;key.shadow.camera.top=5.5;key.shadow.camera.bottom=-5.5;key.shadow.camera.far=22;key.shadow.bias=-0.0004;key.shadow.radius=4;
+  key.shadow.mapSize.set(isPhone?512:1024,isPhone?512:1024); key.shadow.camera.left=-9.5;key.shadow.camera.right=9.5;key.shadow.camera.top=9.5;key.shadow.camera.bottom=-9.5;key.shadow.camera.far=26;key.shadow.bias=-0.0004;key.shadow.radius=4;
   scene.add(key);
   var rim=new THREE.DirectionalLight(0xb9c4d6,0.95); rim.position.set(-6,3.5,-4.5); scene.add(rim);
   var rim2=new THREE.DirectionalLight(0x0096d6,0.28); rim2.position.set(5,2,-5); scene.add(rim2);
@@ -1321,11 +1406,11 @@ renderShop();renderCart();renderProfile();
   /* floor + fading grid */
   var floorTexC=document.createElement("canvas"); floorTexC.width=floorTexC.height=512; (function(g){var gr=g.createRadialGradient(256,256,10,256,256,256);gr.addColorStop(0,"rgba(170,215,245,1)");gr.addColorStop(.3,"rgba(198,228,250,.96)");gr.addColorStop(.55,"rgba(214,238,252,.88)");gr.addColorStop(.78,"rgba(232,245,253,.6)");gr.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=gr;g.fillRect(0,0,512,512)})(floorTexC.getContext("2d"));
   var floorTex=new THREE.CanvasTexture(floorTexC); floorTex.encoding=THREE.sRGBEncoding;
-  var floor=new THREE.Mesh(new THREE.CircleGeometry(5.4,32),new THREE.MeshBasicMaterial({map:floorTex,transparent:true,depthWrite:false,fog:false}));
+  var floor=new THREE.Mesh(new THREE.CircleGeometry(10,32),new THREE.MeshBasicMaterial({map:floorTex,transparent:true,depthWrite:false,fog:false}));
   floor.rotation.x=-Math.PI/2; scene.add(floor);
-  var shadowCatcher=new THREE.Mesh(new THREE.CircleGeometry(5.4,32),new THREE.ShadowMaterial({opacity:0.20}));
+  var shadowCatcher=new THREE.Mesh(new THREE.CircleGeometry(10,32),new THREE.ShadowMaterial({opacity:0.20}));
   shadowCatcher.rotation.x=-Math.PI/2; shadowCatcher.position.y=0.004; shadowCatcher.receiveShadow=true; scene.add(shadowCatcher);
-  var glowDisc=new THREE.Mesh(new THREE.CircleGeometry(2.6,28),new THREE.MeshBasicMaterial({color:0x0096d6,transparent:true,opacity:0.10,depthWrite:false}));
+  var glowDisc=new THREE.Mesh(new THREE.CircleGeometry(5,28),new THREE.MeshBasicMaterial({color:0x0096d6,transparent:true,opacity:0.10,depthWrite:false}));
   glowDisc.rotation.x=-Math.PI/2; glowDisc.position.y=0.012; scene.add(glowDisc);
   /* depth dust particles */
   var pGeo=new THREE.BufferGeometry(); var pCount=56; var pPos=new Float32Array(pCount*3);
@@ -1736,7 +1821,10 @@ renderShop();renderCart();renderProfile();
   var baseCam=new THREE.Vector3(0,2.4,8.6);
   /* framing target per breakpoint (set in resize): on phone the completed laptop
      is framed in the clear band above the headline; on desktop the camera sits
-     higher so the deck reads at a steeper, more legible angle */
+     low and close with a narrow lens — a straight-on, near-product-render
+     framing where the laptop fills the hero edge to edge (lid top just below
+     the header pill, hinge + keyboard at the bottom edge, base running off
+     both sides) while staying perfectly level and front-facing (camLock) */
   var lookY=0.7, lookX=0;
   /* desktop: camLock=1 freezes the idle sway / pointer parallax so the finished
      laptop sits perfectly straight, level and centred — front-facing, no yaw */
@@ -1830,7 +1918,7 @@ renderShop();renderCart();renderProfile();
    var w=canvas.clientWidth||window.innerWidth,h=canvas.clientHeight||window.innerHeight;
    renderer.setSize(w,h,false);
    camera.aspect=w/h;
-   if(camera.aspect<0.85){camLock=0;camera.fov=54;baseCam.set(0,3.4,12.6);lookY=-1.69;lookX=0;rig.scale.set(1.44,1.44,1.44);rig.position.set(0,0,0)}else if(camera.aspect<1.25){camLock=0;camera.fov=46;baseCam.set(0,3.1,10.4);lookY=0.30;lookX=-0.85;rig.scale.set(1.06,1.06,1.06);rig.position.set(0,0,0)}else if(camera.aspect<1.5){camLock=1;camera.fov=40;baseCam.set(0,3.3,11.4);lookY=2.05;lookX=0;rig.scale.set(1.90,1.90,1.90);rig.position.set(0,-0.24,0)}else{camLock=1;camera.fov=40;baseCam.set(0,3.3,10.0);lookY=2.10;lookX=0;rig.scale.set(2.05,2.05,2.05);rig.position.set(0,-0.24,0)}
+   if(camera.aspect<0.85){camLock=0;camera.fov=54;baseCam.set(0,3.4,12.6);lookY=-1.69;lookX=0;rig.scale.set(1.44,1.44,1.44);rig.position.set(0,0,0)}else if(camera.aspect<1.25){camLock=0;camera.fov=46;baseCam.set(0,3.1,10.4);lookY=0.30;lookX=-0.85;rig.scale.set(1.06,1.06,1.06);rig.position.set(0,0,0)}else if(camera.aspect<1.5){camLock=1;camera.fov=32;baseCam.set(0,1.8,10.5);lookY=3.22;lookX=0;rig.scale.set(2.80,2.80,2.80);rig.position.set(0,-0.24,0)}else if(camera.aspect<1.65){camLock=1;camera.fov=32;baseCam.set(0,1.8,9.0);lookY=3.37;lookX=0;rig.scale.set(2.80,2.80,2.80);rig.position.set(0,-0.24,0)}else{camLock=1;camera.fov=32;baseCam.set(0,1.8,8.4);lookY=3.41;lookX=0;rig.scale.set(2.80,2.80,2.80);rig.position.set(0,-0.24,0)}
    camera.updateProjectionMatrix();
   }
   window.addEventListener("resize",resize); resize();
