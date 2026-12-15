@@ -867,6 +867,14 @@ window.__revealSite=function(){if(!document.body.classList.contains("intro-lock"
    the moment the animation clock actually starts (first rendered frame), so a
    slow cold load can never trip it into revealing the finished site early. */
 window.__introFallback=setTimeout(function(){if(window.__revealSite)window.__revealSite()},15000);
+/* REFRESH FIX — the intro must be seen on EVERY open, refresh included:
+   (1) kill scroll restoration and start at the top, so a refresh never reopens
+   mid-page with the hero (and its animation) scrolled out of view;
+   (2) a back/forward-cache restore resumes the page with its animation
+   timeline already exhausted, so force one real reload there — the fresh
+   document replays the assembly from frame zero. */
+try{if("scrollRestoration" in history)history.scrollRestoration="manual";if(!location.hash)window.scrollTo(0,0)}catch(e){}
+window.addEventListener("pageshow",function(e){if(e.persisted)window.location.reload()});
 $$(".modal").forEach(function(m){m.addEventListener("click",function(e){if(e.target===m)m.classList.remove("open")})});
 function emiMonthly(P,n){var r=.12/12;var f=Math.pow(1+r,n);return P*r*f/(f-1)}
 
@@ -1209,7 +1217,7 @@ renderShop();renderCart();renderProfile();
  var canvas=document.getElementById("heroCanvas");
  var fallback=document.getElementById("heroFallback");
  if(!canvas||typeof THREE==="undefined"){if(canvas)canvas.style.display="none";if(window.__revealSite)window.__revealSite();return}
- var T=15, clockStart=null, running=true, mx=0, my=0, tmx=0, tmy=0;
+ var T=15, clockStarted=false, animNow=0, lastStamp=null, running=true, mx=0, my=0, tmx=0, tmy=0;
  /* COLD-LOAD FIX: the old code stamped the timeline clock at script parse and ran
     init() 40ms later — but init() builds the whole scene synchronously (PMREM +
     dozens of procedural canvas textures + geometry), which on a cold first load
@@ -1527,7 +1535,14 @@ renderShop();renderCart();renderProfile();
   }
   var pulseIdx=0;
   function pulse(pos,s){var p=pulses[pulseIdx++%pulses.length];p.mesh.position.copy(pos);p.mesh.position.y=0.31;p.mesh.visible=true;p.t0=perfNow();p.s=s||1}
-  function perfNow(){return clockStart===null?0:(performance.now()-clockStart)/1000}
+  /* PAUSE-AWARE CLOCK: perfNow() returns accumulated RENDERED time, advanced
+     only inside frame() from real frame deltas (clamped to 50ms). The old
+     wall-clock version kept burning while rendering was paused — tab hidden,
+     hero off-screen, phone locked, page frozen on refresh — so on return the
+     4.6s intro was already over and only the finished laptop ever showed.
+     Now a paused intro simply resumes where it stopped: every viewer watches
+     the full assembly, on first open and on every refresh alike. */
+  function perfNow(){return animNow}
   /* ---------- screen video — official HP OMEN film ON the laptop display ----------
      A YouTube embed of the catalogue-verified official OMEN video (zwMuh7xu6pA,
      "Official HP video · OMEN channel — OMEN 16", same video as product 3) is
@@ -1673,13 +1688,19 @@ renderShop();renderCart();renderProfile();
    requestAnimationFrame(frame);
    if(!running)return;
    tickH++;
-   if(clockStart===null){ /* first actually-rendered frame: the intro timeline
-      starts HERE, not at parse/init — and the wall-clock safety is re-armed from
+   var stampNow=performance.now();
+   if(!clockStarted){ /* first actually-rendered frame: the intro timeline
+      starts HERE, not at parse/init — and the reveal safety is re-armed from
       this moment instead of from page load, so it can only fire on a real stall */
-    clockStart=performance.now(); window.__introStarted=true; document.body.classList.add("intro-started");
+    clockStarted=true; window.__introStarted=true; document.body.classList.add("intro-started");
     clearTimeout(window.__introFallback);
     clearTimeout(window.__introSafety); window.__introSafety=setTimeout(function(){if(window.__revealSite)window.__revealSite()},12000);
+   } else { /* advance the intro by this frame's real delta only — a hidden,
+      frozen or off-screen gap contributes at most one clamped 50ms step, so
+      the timeline can never skip ahead unseen (the refresh bug) */
+    var dt=(stampNow-lastStamp)/1000; if(dt>0.05)dt=0.05; if(dt>0)animNow+=dt;
    }
+   lastStamp=stampNow;
    /* once the intro has settled, only the slow camera breathing and dust remain —
       render those at ~20fps instead of a full-rate loop */
    if(perfNow()>4.85&&(tickH%3!==0))return;
@@ -1739,7 +1760,7 @@ renderShop();renderCart();renderProfile();
    var w=canvas.clientWidth||window.innerWidth,h=canvas.clientHeight||window.innerHeight;
    renderer.setSize(w,h,false);
    camera.aspect=w/h;
-   if(camera.aspect<0.85){camera.fov=54;baseCam.set(0,3.5,13.9);lookY=-2.35;lookX=0;rig.scale.set(1.31,1.31,1.31)}else if(camera.aspect<1.25){camera.fov=46;baseCam.set(0,3.1,11.2);lookY=0.28;lookX=-0.72;rig.scale.set(0.96,0.96,0.96)}else{camera.fov=40;baseCam.set(0,3.3,10.4);lookY=0.30;lookX=-1.08;rig.scale.set(0.96,0.96,0.96)}
+   if(camera.aspect<0.85){camera.fov=54;baseCam.set(0,3.4,12.6);lookY=-1.95;lookX=0;rig.scale.set(1.44,1.44,1.44)}else if(camera.aspect<1.25){camera.fov=46;baseCam.set(0,3.1,10.4);lookY=0.30;lookX=-0.85;rig.scale.set(1.06,1.06,1.06)}else{camera.fov=40;baseCam.set(0,3.35,9.5);lookY=0.32;lookX=-1.30;rig.scale.set(1.10,1.10,1.10)}
    camera.updateProjectionMatrix();
   }
   window.addEventListener("resize",resize); resize();
