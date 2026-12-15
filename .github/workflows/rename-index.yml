@@ -1,5 +1,7 @@
 name: Rename index
-on: workflow_dispatch
+on:
+  push:
+    branches: [bigger-laptop-builder-cosmic]
 permissions:
   contents: write
 jobs:
