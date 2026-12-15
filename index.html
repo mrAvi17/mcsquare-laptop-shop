@@ -493,6 +493,114 @@ body{background:#ffffff;color:#111418}
 footer{background:linear-gradient(180deg,transparent,rgba(0,150,214,.05))}
 @media(prefers-reduced-motion:reduce){.vid-facade .play-btn{transition:none}}
 </style>
+<style>
+/* ============ BACKGROUND ARTIFACTS — sky-blue premium, CSS/SVG only ============ */
+:root{--sky:#0096d6;--sky-dark:#0077b6;--sky-pale:#eef7fc;--sky-mist:#e8f4fb}
+body{background:#fff}
+/* ---------- HERO ARTIFACTS ---------- */
+.hero-artifacts{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;transition:opacity 1s ease .15s}
+#heroCanvas{z-index:1}.hero-shade{z-index:1}.hero-in{z-index:2}
+body.intro-lock .hero-artifacts{opacity:0}
+.ha-dots{position:absolute;inset:0;background-image:radial-gradient(rgba(0,150,214,.22) 1.15px,transparent 1.16px),radial-gradient(rgba(0,119,182,.14) 1px,transparent 1.01px);background-size:26px 26px,44px 44px;background-position:0 0,13px 19px;-webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 38%,#000 20%,transparent 78%);mask-image:radial-gradient(ellipse 90% 70% at 50% 38%,#000 20%,transparent 78%);opacity:.85}
+.ha-diagonal{position:absolute;top:-18%;right:-8%;width:54%;height:135%;background:linear-gradient(105deg,transparent 0%,rgba(0,150,214,.07) 38%,rgba(124,196,236,.14) 50%,rgba(0,150,214,.06) 62%,transparent 100%);transform:rotate(9deg);border-left:1px solid rgba(0,150,214,.10);border-right:1px solid rgba(0,150,214,.08)}
+.ha-orb{position:absolute;border-radius:50%;pointer-events:none}
+.ha-orb-1{width:520px;height:520px;right:4%;top:-140px;background:radial-gradient(circle at 38% 38%,rgba(0,150,214,.20),rgba(0,150,214,.06) 46%,transparent 70%)}
+.ha-orb-2{width:420px;height:420px;left:-90px;top:16%;background:radial-gradient(circle at 50% 50%,rgba(124,196,236,.22),transparent 68%)}
+.ha-orb-3{width:560px;height:560px;left:38%;bottom:-260px;background:radial-gradient(circle,rgba(0,150,214,.13),transparent 66%)}
+.ha-circuits{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.ha-rings{position:absolute;border-radius:50%;display:grid;place-items:center}
+.ha-rings span{position:absolute;border-radius:50%;border:1px solid rgba(0,150,214,.22)}
+.ha-rings-tr{width:260px;height:260px;right:5%;top:9%}
+.ha-rings-tr span:nth-child(1){width:84px;height:84px}.ha-rings-tr span:nth-child(2){width:156px;height:156px;border-color:rgba(0,150,214,.16)}.ha-rings-tr span:nth-child(3){width:236px;height:236px;border-color:rgba(0,150,214,.10);border-style:dashed}
+.ha-rings-bl{width:180px;height:180px;left:4%;bottom:18%}
+.ha-rings-bl span:nth-child(1){width:70px;height:70px}.ha-rings-bl span:nth-child(2){width:132px;height:132px;border-color:rgba(0,150,214,.13)}
+.spec-chip{position:absolute;display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(0,150,214,.24);border-radius:999px;padding:8px 13px;font-size:12px;font-weight:700;letter-spacing:.02em;color:#005a87;box-shadow:0 8px 24px rgba(0,90,140,.10);white-space:nowrap;animation:chipFloat 7s ease-in-out infinite alternate}
+.spec-chip .dot{width:7px;height:7px;border-radius:50%;background:var(--sky);box-shadow:0 0 0 3px rgba(0,150,214,.16);flex:none}
+.chip-a{top:19%;right:9%;animation-delay:0s}
+.chip-b{top:30%;left:5.5%;animation-delay:-2s}
+.chip-c{bottom:30%;right:7%;animation-delay:-4s}
+.chip-d{bottom:22%;left:7%;animation-delay:-1.2s;font-size:11.5px;padding:7px 11px}
+@keyframes chipFloat{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+.hero.offscreen .spec-chip{animation-play-state:paused}
+@media(max-width:900px){.chip-b{left:3%}.chip-a{right:4%}.chip-c{right:4%}}
+@media(max-width:760px){.spec-chip{font-size:11px;padding:6px 10px}.chip-a{top:13%;right:14px}.chip-b{top:auto;bottom:36%;left:12px}.chip-c{display:none}.chip-d{bottom:auto;top:22%;left:auto;right:14px}.ha-rings-tr{right:-40px;top:6%;opacity:.7}.ha-rings-bl{display:none}.ha-circuits{opacity:.32}}
+/* ---------- SECTION BACKGROUNDS — alternating white / pale sky ---------- */
+section{position:relative;isolation:isolate}
+section .wrap{position:relative;z-index:1}
+#config{background:linear-gradient(180deg,#f4fafd 0%,#eef7fc 55%,#f7fcff 100%)}
+#config::before{content:"";position:absolute;inset:0;z-index:0;background-image:radial-gradient(rgba(0,150,214,.16) 1px,transparent 1.01px);background-size:24px 24px;-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 62%);mask-image:linear-gradient(180deg,#000 0%,transparent 62%);opacity:.55;pointer-events:none}
+#config::after{content:"";position:absolute;top:0;right:0;width:340px;height:340px;z-index:0;background:radial-gradient(circle at 78% 18%,rgba(0,150,214,.12),transparent 62%);pointer-events:none}
+#shop{background:#ffffff}
+#shop::before{content:"";position:absolute;inset:0;z-index:0;background-image:linear-gradient(rgba(0,150,214,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(0,150,214,.045) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 80% 55% at 50% 0%,#000,transparent 72%);mask-image:radial-gradient(ellipse 80% 55% at 50% 0%,#000,transparent 72%);pointer-events:none}
+#tools{background:linear-gradient(180deg,#eef7fc,#e6f3fb)}
+#tools::before{content:"";position:absolute;inset:0;z-index:0;opacity:.5;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%230096d6' stroke-opacity='0.14'%3E%3Cpath d='M12 168 V72 H72'/%3E%3Ccircle cx='72' cy='72' r='4' fill='%23fff'/%3E%3Cpath d='M168 12 H96 V72'/%3E%3Ccircle cx='96' cy='72' r='4' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E");background-size:180px 180px}
+#repair{background:#fff}
+#repair::before{content:"+  +     +";position:absolute;top:26px;right:4%;font-size:22px;letter-spacing:28px;color:rgba(0,150,214,.18);font-weight:300;pointer-events:none;z-index:0}
+#repair::after{content:"";position:absolute;left:-70px;bottom:-70px;width:230px;height:230px;border:1px solid rgba(0,150,214,.14);border-radius:50%;box-shadow:0 0 0 26px rgba(0,150,214,.03),0 0 0 54px rgba(0,150,214,.02);pointer-events:none;z-index:0}
+#store{background:linear-gradient(135deg,#eef7fc 0%,#e2f1fa 58%,#eef7fc 100%)!important}
+#store::before{content:"";position:absolute;inset:0;z-index:0;background-image:repeating-linear-gradient(-45deg,rgba(0,150,214,.05) 0 1px,transparent 1px 18px);-webkit-mask-image:linear-gradient(90deg,#000,transparent 68%);mask-image:linear-gradient(90deg,#000,transparent 68%);pointer-events:none}
+#inside{background:#ffffff}
+#inside::before{content:"";position:absolute;inset:0;z-index:0;background-image:radial-gradient(rgba(0,150,214,.13) 1px,transparent 1.01px);background-size:28px 28px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);opacity:.45;pointer-events:none}
+/* ---------- SECTION HEAD ARTIFACT ---------- */
+.sec-head{position:relative;padding-top:2px}
+.sec-head::before{content:"";display:block;width:54px;height:5px;border-radius:999px;background:linear-gradient(90deg,var(--sky),#7cc4ec);margin-bottom:16px;box-shadow:14px 0 0 -1px rgba(0,150,214,.28)}
+.sec-head::after{content:"";position:absolute;top:0;right:0;width:46px;height:46px;border:1px solid rgba(0,150,214,.22);border-radius:50%;box-shadow:inset 0 0 0 9px #fff,inset 0 0 0 10px rgba(0,150,214,.14);opacity:.9}
+#shop .sec-head::after,#inside .sec-head::after{box-shadow:inset 0 0 0 9px #fff,inset 0 0 0 10px rgba(0,150,214,.14)}
+#tools .sec-head::after{box-shadow:inset 0 0 0 9px #eef7fc,inset 0 0 0 10px rgba(0,150,214,.14)}
+@media(max-width:760px){.sec-head::after{width:34px;height:34px}}
+/* ---------- PRODUCT CARDS — sky wash + corner + ring ---------- */
+.card{position:relative}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--sky),transparent 62%);opacity:0;transition:opacity .25s;z-index:2}
+.card:hover::before{opacity:1}
+.card:hover{box-shadow:0 0 0 1px rgba(0,150,214,.38),0 24px 48px rgba(0,90,140,.16)}
+.card-photo{background:linear-gradient(155deg,#ffffff 0%,#eaf6fd 52%,#d9eefb 100%)}
+.card-photo::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 180px at 18% 0%,rgba(0,150,214,.14),transparent 62%);pointer-events:none;z-index:1}
+.card-photo::after{content:"";position:absolute;right:0;bottom:0;width:52px;height:52px;background:linear-gradient(135deg,transparent 49%,rgba(0,150,214,.16) 50%);pointer-events:none;z-index:1}
+.card-photo img{position:relative;z-index:0}
+.badge,.heart{z-index:3}
+/* ---------- PANELS — tinted artifact surfaces ---------- */
+.tool-card{background:linear-gradient(180deg,#ffffff,#f7fcff);background-image:radial-gradient(340px 160px at 100% 0%,rgba(0,150,214,.09),transparent 62%),linear-gradient(180deg,#ffffff,#f7fcff)}
+.builder-summary{background:linear-gradient(180deg,#ffffff,#f4fafd);background-image:radial-gradient(300px 140px at 0% 0%,rgba(0,150,214,.08),transparent 60%),linear-gradient(180deg,#ffffff,#f4fafd)}
+.builder-sec .builder-stage{box-shadow:0 18px 44px rgba(0,90,140,.14),0 0 0 1px rgba(0,150,214,.08)}
+.part-card{background:linear-gradient(180deg,#fff,#f8fcff)}
+.part-card:hover{box-shadow:0 0 0 1px rgba(0,150,214,.30),0 18px 36px rgba(0,90,140,.12)}
+.prof-card,.order-card{background:linear-gradient(180deg,#fff,#f8fcff)}
+.placeholder{background-image:radial-gradient(rgba(0,150,214,.14) 1px,transparent 1.01px);background-size:16px 16px}
+/* ---------- FOOTER — faint circuit ---------- */
+footer{position:relative;background-color:#fbfdff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='140' viewBox='0 0 220 140'%3E%3Cg fill='none' stroke='%230096d6' stroke-opacity='0.10'%3E%3Cpath d='M0 110 H70 L95 85 H220'/%3E%3Cpath d='M0 28 H52 L78 54 H170'/%3E%3Ccircle cx='70' cy='110' r='3.5' fill='%23fff'/%3E%3Ccircle cx='52' cy='28' r='3.5' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(180deg,#fff,rgba(0,150,214,.05));background-size:220px 140px,auto}
+@media(prefers-reduced-motion:reduce){.spec-chip{animation:none}.card::before{transition:none}}
+</style>
+<style>
+/* ============ HERO SPEC-CHIP FIX — above canvas/shade, safe margins, clear of text & laptop ============ */
+/* chips lift out of the artifacts layer (dots/orbs/circuits/rings stay below the canvas, unchanged) */
+.hero-artifacts{z-index:auto}
+.spec-chip{z-index:3;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(10px) saturate(1.25);backdrop-filter:blur(10px) saturate(1.25);border:1px solid rgba(0,119,182,.50);color:#00456a;font-weight:800;box-shadow:0 10px 26px rgba(0,74,107,.22),inset 0 1px 0 rgba(255,255,255,.95)}
+.spec-chip .dot{background:#0077b6;box-shadow:0 0 0 3px rgba(0,119,182,.24)}
+/* desktop: side columns in the top band (clear of the centred laptop and the bottom-left headline block);
+   the long RAM/SSD chip drops to the empty bottom-right corner, below the laptop base */
+.chip-a{top:188px;right:4%}
+.chip-b{top:188px;left:4%}
+.chip-c{top:auto;bottom:10.5%;right:4%}
+.chip-d{top:240px;bottom:auto;left:4%}
+/* short desktop windows: the headline block is fixed-height, so drop the lower chips first */
+@media(max-height:820px){.chip-d{display:none}}
+@media(max-height:740px){.chip-b{display:none}.chip-a{top:108px}}
+@media(max-width:900px){
+ .chip-a{top:15%;right:3%}
+ .chip-b{top:24%;left:3%}
+ .chip-c{bottom:10%;right:3%}
+ .chip-d{display:none}
+}
+/* phones: laptop fills the width and the paragraph fills the middle, so keep only two chips,
+   in one row in the empty band between the CTA buttons and the bottom app bar — nothing clipped, nothing over text */
+@media(max-width:760px){
+ .spec-chip{font-size:11px;padding:6px 11px;animation:none}
+ .chip-a{display:inline-flex;top:auto;bottom:100px;left:12px;right:auto}
+ .chip-b{display:inline-flex;top:auto;bottom:100px;left:auto;right:12px}
+ .chip-c{display:none}
+ .chip-d{display:none}
+}
+</style>
 </head>
 <body class="intro-lock">
 <header class="nav"><div class="nav-in">
@@ -505,6 +613,20 @@ footer{background:linear-gradient(180deg,transparent,rgba(0,150,214,.05))}
 <!-- HERO -->
 <div class="hero" id="hero">
  <div class="hero-bg" aria-hidden="true"><div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div><div class="aurora a4"></div><div class="aurora a5"></div><div class="hero-stars"></div><div class="hero-floor-glow"></div></div>
+ <div class="hero-artifacts" aria-hidden="true">
+  <div class="ha-dots"></div>
+  <div class="ha-diagonal"></div>
+  <div class="ha-orb ha-orb-1"></div>
+  <div class="ha-orb ha-orb-2"></div>
+  <div class="ha-orb ha-orb-3"></div>
+  <svg class="ha-circuits" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="#0096d6" stroke-width="1.2" opacity="0.55"><path d="M -20 120 H 280 L 340 180 H 620"/><path d="M 1220 90 H 940 L 880 150 H 720"/><path d="M -20 560 H 200 L 260 500 H 480"/><path d="M 1220 540 H 980 L 920 480 H 760"/><path d="M 120 700 V 460 L 180 400 V 260"/><path d="M 1080 700 V 420 L 1020 360 V 210"/></g><g fill="#ffffff" stroke="#0096d6" stroke-width="1.4"><circle cx="280" cy="120" r="5"/><circle cx="620" cy="180" r="4"/><circle cx="940" cy="90" r="5"/><circle cx="720" cy="150" r="4"/><circle cx="200" cy="560" r="5"/><circle cx="480" cy="500" r="4"/><circle cx="980" cy="540" r="5"/><circle cx="760" cy="480" r="4"/><circle cx="180" cy="400" r="4"/><circle cx="1020" cy="360" r="4"/></g><g stroke="#0077b6" stroke-width="1" opacity="0.35"><circle cx="1020" cy="140" r="58"/><circle cx="1020" cy="140" r="92"/><circle cx="1020" cy="140" r="126"/><circle cx="140" cy="620" r="44"/><circle cx="140" cy="620" r="72"/><circle cx="140" cy="620" r="100"/></g></svg>
+  <div class="ha-rings ha-rings-tr"><span></span><span></span><span></span></div>
+  <div class="ha-rings ha-rings-bl"><span></span><span></span></div>
+  <div class="spec-chip chip-a"><span class="dot"></span> RTX 4060 · 8GB</div>
+  <div class="spec-chip chip-b"><span class="dot"></span> 2.8K OLED · 120Hz</div>
+  <div class="spec-chip chip-c"><span class="dot"></span> 32GB DDR5 · 1TB NVMe</div>
+  <div class="spec-chip chip-d">+ HP Care Pack</div>
+ </div>
  <canvas id="heroCanvas" aria-label="Animation: every component of a laptop flies in and assembles into a complete laptop, which then opens and switches on"></canvas>
  <div class="hero-shade"></div>
  <div class="hero-in">
