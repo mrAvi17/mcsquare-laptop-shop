@@ -1,0 +1,23 @@
+name: Move uploaded build to index
+on:
+  push:
+    branches: [deploy-edge-cosmic]
+    paths: ['.github/workflows/move-to-index.yml']
+permissions:
+  contents: write
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: deploy-edge-cosmic
+      - name: Verify size and move to index.html
+        run: |
+          if [ ! -f mcsquare-laptop-shop.html ]; then echo "source already moved"; exit 0; fi
+          test "$(stat -c%s mcsquare-laptop-shop.html)" = "7302827"
+          git mv -f mcsquare-laptop-shop.html index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Edge-to-edge laptop, strong cosmic background"
+          git push origin HEAD:deploy-edge-cosmic
