@@ -621,6 +621,18 @@ body.intro-started #introLoader{opacity:0;transition:opacity .45s ease}
 .hero-in{z-index:3}
 @media(prefers-reduced-motion:reduce){.il-ring{animation:none}.hero-screen-video{transition:none}}
 </style>
+<style>
+/* ============ PHONE HERO FIT — laptop shifted down, headline dropped clear ============ */
+/* phone only: the hero copy block sits lower (less bottom padding above the app
+   bar), so the headline starts further down the screen; combined with the phone
+   camera framing in the hero script (lookY raised, laptop scale unchanged),
+   the whole open laptop now sits in the clear band between the floating header
+   pill and the headline — top of the lid fully below the header, base finishing
+   above the headline. Desktop/tablet padding is untouched. */
+@media(max-width:760px){
+ .hero-in{padding-bottom:84px}
+}
+</style>
 </head>
 <body class="intro-lock">
 <header class="nav"><div class="nav-in">
@@ -1692,7 +1704,7 @@ renderShop();renderCart();renderProfile();
    if(!clockStarted){ /* first actually-rendered frame: the intro timeline
       starts HERE, not at parse/init — and the reveal safety is re-armed from
       this moment instead of from page load, so it can only fire on a real stall */
-    clockStarted=true; window.__introStarted=true; document.body.classList.add("intro-started");
+    clockStarted=true; window.__introStarted=true; /* the intro-started class (loader fade) is added in the loop below once the first parts are on stage, so no blank gap opens between the loader and the assembly */
     clearTimeout(window.__introFallback);
     clearTimeout(window.__introSafety); window.__introSafety=setTimeout(function(){if(window.__revealSite)window.__revealSite()},12000);
    } else { /* advance the intro by this frame's real delta only — a hidden,
@@ -1701,10 +1713,22 @@ renderShop();renderCart();renderProfile();
     var dt=(stampNow-lastStamp)/1000; if(dt>0.05)dt=0.05; if(dt>0)animNow+=dt;
    }
    lastStamp=stampNow;
+   /* INTRO SPEED: the whole assembly timeline is warped ~1.92x, so the full
+      intro — parts flying in from the corners, lid opening on its hinge, site
+      UI fading in — completes in ~2.4s of rendered time instead of ~4.6s. On a
+      slow phone (few rendered frames per second, e.g. during a screen
+      recording) the pause-aware clock plus this warp keeps the intro moving
+      fast instead of crawling in slow motion and settling as a flat slab:
+      the lid now opens early and the finished, OPEN laptop is what settles.
+      The animation itself, its order and its one-play-only rule are unchanged. */
+   var introT=perfNow()*1.92;
+   /* loader stays up until the first parts are actually on stage, so the
+      intro never cuts from the loader to an empty/blank stage */
+   if(introT>0.3)document.body.classList.add("intro-started");
    /* once the intro has settled, only the slow camera breathing and dust remain —
       render those at ~20fps instead of a full-rate loop */
-   if(perfNow()>4.85&&(tickH%3!==0))return;
-   var t=Math.min(perfNow(),4.6); /* intro plays once on load, then holds the finished laptop — no loop */
+   if(introT>4.85&&(tickH%3!==0))return;
+   var t=Math.min(introT,4.6); /* intro plays once on load, then holds the finished laptop — no loop */
    var now=perfNow();
    var fade=1;
    for(var i=0;i<parts.length;i++)applyPart(parts[i],t,fade,now);
@@ -1736,7 +1760,7 @@ renderShop();renderCart();renderProfile();
    if(typeof dust!=="undefined"){dust.rotation.y=now*0.014;dust.position.y=Math.sin(now*0.22)*0.14}
    /* the machine itself never moves — it stays perfectly straight, level and centred;
       only the camera breathes, with a slow push-in across the loop */
-   var smf=perfNow()>4.85?0.12:0.045; mx+=(tmx-mx)*smf; my+=(tmy-my)*smf;
+   var smf=introT>4.85?0.12:0.045; mx+=(tmx-mx)*smf; my+=(tmy-my)*smf;
    /* zoom feel: one continuous push-in while the parts converge (camera starts
       26% back and glides to the resting frame exactly as the lid opens) — the
       laptop itself never moves, so assembly → opening has zero jump */
@@ -1760,7 +1784,7 @@ renderShop();renderCart();renderProfile();
    var w=canvas.clientWidth||window.innerWidth,h=canvas.clientHeight||window.innerHeight;
    renderer.setSize(w,h,false);
    camera.aspect=w/h;
-   if(camera.aspect<0.85){camera.fov=54;baseCam.set(0,3.4,12.6);lookY=-1.95;lookX=0;rig.scale.set(1.44,1.44,1.44)}else if(camera.aspect<1.25){camera.fov=46;baseCam.set(0,3.1,10.4);lookY=0.30;lookX=-0.85;rig.scale.set(1.06,1.06,1.06)}else{camera.fov=40;baseCam.set(0,3.35,9.5);lookY=0.32;lookX=-1.30;rig.scale.set(1.10,1.10,1.10)}
+   if(camera.aspect<0.85){camera.fov=54;baseCam.set(0,3.4,12.6);lookY=-1.69;lookX=0;rig.scale.set(1.44,1.44,1.44)}else if(camera.aspect<1.25){camera.fov=46;baseCam.set(0,3.1,10.4);lookY=0.30;lookX=-0.85;rig.scale.set(1.06,1.06,1.06)}else{camera.fov=40;baseCam.set(0,3.35,9.5);lookY=0.32;lookX=-1.72;rig.scale.set(1.32,1.32,1.32)}
    camera.updateProjectionMatrix();
   }
   window.addEventListener("resize",resize); resize();
