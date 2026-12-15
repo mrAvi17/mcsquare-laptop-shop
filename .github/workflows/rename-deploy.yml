@@ -1,0 +1,26 @@
+name: Temporary rename deploy file
+on:
+  push:
+    branches: [deploy-fullscreen-straight-20261215]
+    paths: [".github/workflows/rename-deploy.yml"]
+permissions:
+  contents: write
+jobs:
+  rename:
+    if: github.ref == 'refs/heads/deploy-fullscreen-straight-20261215'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: deploy-fullscreen-straight-20261215
+      - name: Verify size and rename to index.html
+        run: |
+          set -euo pipefail
+          test "$(stat -c%s mcsquare-laptop-shop.html)" = "7294424"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git mv -f mcsquare-laptop-shop.html index.html
+          git rm .github/workflows/rename-deploy.yml
+          test "$(stat -c%s index.html)" = "7294424"
+          git commit -m "Full-screen straight desktop laptop"
+          git push origin HEAD:deploy-fullscreen-straight-20261215
